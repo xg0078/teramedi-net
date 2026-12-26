@@ -331,6 +331,45 @@ table.lineup{width:100%;border-collapse:collapse;min-width:680px;border-top:1px 
   .pp-wave-run,.pp-wave-run2{opacity:.3}
 }
 .page[hidden]{display:none}
+/* LINEFREE main hero banner */
+section.tm-lf{margin:0;padding:0;border:0;background:#f6f6fb;color:#14132b;text-align:left;word-break:keep-all;letter-spacing:-.03em}
+.tm-lf *{box-sizing:border-box}
+.tm-lf .tm-lf-main{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;background:#14132b;color:#fff;min-height:clamp(490px,42.5vw,690px);padding:66px 0}
+.tm-lf .tm-lf-photo{position:absolute;inset:0;z-index:-1}
+.tm-lf .tm-lf-photo img{position:absolute;top:0;right:0;width:90%;max-width:none;height:100%;display:block;object-fit:cover;object-position:63% 24%;border-radius:0}
+.tm-lf-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14132b 11%,rgba(20,19,43,.95) 28%,rgba(20,19,43,.8) 39.5%,rgba(20,19,43,.4) 52%,transparent 68%)}
+.tm-lf .tm-lf-inner,.tm-lf .tm-lf-facts{width:min(86%,1140px);margin:0 auto}
+.tm-lf .tm-lf-label{display:flex;align-items:center;gap:13px;margin:0;color:#d3c8ff;font-weight:700;font-size:clamp(15px,1.3vw,18px);line-height:1.45}
+.tm-lf-label::before{content:"";width:30px;height:2px;background:currentColor}
+.tm-lf #tm-lf-title{color:white;margin:14px 0 0 -.035em;font-family:inherit;font-weight:700;font-size:clamp(56px,7.1vw,102px);line-height:1.04;letter-spacing:-.03em;white-space:nowrap}
+.tm-lf .tm-lf-desc{color:#ebeaf5;font-size:clamp(16px,1.5vw,21px);line-height:1.62;font-weight:400;margin:20px 0 0}
+.tm-lf .tm-lf-actions{display:flex;gap:14px;margin-top:38px}
+.tm-lf-actions a{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.8vw,40px);min-height:56px;min-width:clamp(132px,11.4vw,164px);padding:12px clamp(18px,2vw,30px);border:1px solid #b0afc3;color:white;text-decoration:none;font-size:16px;font-weight:700;line-height:1.4}
+.tm-lf-actions a:first-child{background:white;color:#14132b;border-color:white}
+.tm-lf-actions a:hover{background:#d3c8ff;color:#14132b;border-color:#d3c8ff}
+.tm-lf-actions a:focus-visible{outline:3px solid #bca9ff;outline-offset:5px}
+.tm-lf .tm-lf-facts{display:grid;grid-template-columns:18fr 36fr 28fr 18fr;padding:36px 0;line-height:1.5;align-items:start}
+.tm-lf-facts div+div{border-left:1px solid #d8d7e2;padding-left:clamp(18px,3.65vw,53px)}
+.tm-lf-facts dt{color:#615b81;font-size:14px;font-weight:600;margin:0}
+.tm-lf-facts dd{margin:7px 0 0;font-size:clamp(15px,1.32vw,19px);font-weight:700}
+@media(min-width:1750px){.tm-lf .tm-lf-photo{width:1750px;left:50%;transform:translateX(-50%)}.tm-lf-photo::after{background:linear-gradient(90deg,#14132b 11%,rgba(20,19,43,.9) 36%,transparent 69%,transparent 82%,#14132b 100%)}}
+@media(max-width:760px){
+ .tm-lf .tm-lf-main{display:block;min-height:0;padding:0 0 50px}
+ .tm-lf .tm-lf-photo{position:relative;height:min(81.4vw,410px)}
+ .tm-lf .tm-lf-photo img{width:122%;object-position:100% 21%}
+ .tm-lf-photo::after{background:linear-gradient(transparent 45%,rgba(20,19,43,.34) 67%,#14132b 98%)}
+ .tm-lf .tm-lf-inner,.tm-lf .tm-lf-facts{width:88%}
+ .tm-lf .tm-lf-inner{margin-top:-30px}
+ .tm-lf #tm-lf-title{font-size:clamp(40px,15.38vw,74px);margin-top:10px}
+ .tm-lf .tm-lf-desc{margin-top:16px;font-size:clamp(14px,4.1vw,17px)}
+ .tm-lf .tm-lf-actions{gap:10px;margin-top:27px;max-width:400px}
+ .tm-lf-actions a{min-height:49px;flex:1;min-width:0;padding:10px 4px;gap:clamp(10px,6vw,28px);font-size:clamp(14px,4vw,16px)}
+ .tm-lf .tm-lf-facts{grid-template-columns:45% 55%;gap:22px 0;padding:22px 0 26px}
+ .tm-lf-facts div+div{border:none;padding:0}
+ .tm-lf-facts div:nth-child(2){order:1}
+ .tm-lf-facts dt{font-size:12px}
+ .tm-lf-facts dd{font-size:clamp(12px,3.6vw,16px);margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -342,73 +381,27 @@ table.lineup{width:100%;border-collapse:collapse;min-width:680px;border-top:1px 
 <main>
 <div class="page" id="p-index">
 
-<section class="hero"><div class="wrap">
-  <div>
-    <span class="eyebrow">의료기기 제조 기업</span>
-    <h1><em>환자 체온 감시,</em><br>한 길을 걷는<br>테라메디</h1>
-    <p class="lead">테라메디는 의료기관에서 사용하는 피부 체온 프로브를 제조·공급하는 의료기기 기업입니다. 유선 제품에서 무선 제품까지, 체온 감시 한 분야의 사업을 이어가고 있습니다.</p>
-    <div class="btns"><a class="btn btn-primary" href="about.html">회사 소개</a><a class="btn btn-ghost" href="products.html">제품 보기</a></div>
-  </div>
-  <div class="hero-visual">
-    <div class="hero-signal" aria-hidden="true">
-      <span class="hs-tag">TEMP · CONTINUOUS SIGNAL</span>
-      <div class="hs-track">
-        <div class="hs-scope">
-          <svg class="hs-wave" viewBox="0 0 640 120" preserveAspectRatio="none" role="presentation" focusable="false">
-            <defs>
-              <linearGradient id="hsStroke" x1="0" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#38d6ca" stop-opacity="0"/>
-                <stop offset=".14" stop-color="#38d6ca" stop-opacity=".9"/>
-                <stop offset=".62" stop-color="#6fd8e0"/>
-                <stop offset="1" stop-color="#b7a8ff"/>
-              </linearGradient>
-              <linearGradient id="hsStroke2" x1="0" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#b7a8ff" stop-opacity="0"/>
-                <stop offset=".22" stop-color="#b7a8ff" stop-opacity=".55"/>
-                <stop offset="1" stop-color="#b7a8ff" stop-opacity=".85"/>
-              </linearGradient>
-              <linearGradient id="hsArea" x1="0" y1="20" x2="0" y2="120" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#38d6ca" stop-opacity=".20"/>
-                <stop offset=".55" stop-color="#6c7be0" stop-opacity=".07"/>
-                <stop offset="1" stop-color="#b7a8ff" stop-opacity="0"/>
-              </linearGradient>
-              <pattern id="hsHatch" width="4" height="6" patternUnits="userSpaceOnUse">
-                <rect width="1" height="6" fill="#9ce9e3" fill-opacity=".2"/>
-              </pattern>
-              <filter id="hsGlow" x="-5%" y="-80%" width="110%" height="260%">
-                <feGaussianBlur stdDeviation="3.2"/>
-              </filter>
-              <linearGradient id="hsFade" x1="0" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-                <stop offset=".16" stop-color="#fff" stop-opacity="1"/>
-              </linearGradient>
-              <mask id="hsMask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="120">
-                <rect x="0" y="0" width="640" height="120" fill="url(#hsFade)"/>
-              </mask>
-            </defs>
-            <g mask="url(#hsMask)">
-              <path d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54 L630 120 L0 120 Z" fill="url(#hsArea)"/>
-              <path d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54 L630 120 L0 120 Z" fill="url(#hsHatch)"/>
-            </g>
-            <path class="hs-line" d="M0 74 C80 80 150 88 240 98 C320 106 400 108 470 102 C540 96 600 76 630 58" stroke="url(#hsStroke2)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
-            <path class="hs-line hs-line-run2" pathLength="1000" d="M0 74 C80 80 150 88 240 98 C320 106 400 108 470 102 C540 96 600 76 630 58" stroke="#b7a8ff" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".8"/>
-            <path class="hs-line" d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54" stroke="url(#hsStroke)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
-            <path class="hs-line hs-line-run" pathLength="1000" d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54" stroke="url(#hsStroke)" stroke-width="2.6" vector-effect="non-scaling-stroke" filter="url(#hsGlow)"/>
-            <path class="hs-line hs-line-run" pathLength="1000" d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54" stroke="#d6fbff" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".85"/>
-          </svg>
-          <span class="hs-dot"></span>
-        </div>
-        <div class="hs-readout">
-          <div class="hs-value"><span class="hs-num">36.5</span><span class="hs-unit">°C</span></div>
-        </div>
+<section class="tm-lf" aria-labelledby="tm-lf-title">
+  <div class="tm-lf-main">
+    <div class="tm-lf-photo">
+      <img alt="수술실에서 환자의 이마에 LINEFREE 무선 센서를 부착한 모습" src="images/linefree-or.webp" width="1536" height="1024" fetchpriority="high">
+    </div>
+    <div class="tm-lf-inner">
+      <p class="tm-lf-label">무선 피부 체온 프로브</p>
+      <h1 id="tm-lf-title" lang="en">LINEFREE</h1>
+      <p class="tm-lf-desc">피부에 부착한 센서가 측정한 체온을<br>수신기로 무선 전송합니다.</p>
+      <div class="tm-lf-actions">
+        <a href="products.html">제품 보기 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 10H18M12 4l6 6-6 6"/></svg></a>
+        <a href="contact.html#demo">데모 요청</a>
       </div>
     </div>
-    <div class="hv-body">
-    <span class="hv-label">회사 개요</span>
-    <dl class="spec" style="margin-top:10px"><div><dt>설립</dt><dd>2020년</dd></div><div><dt>사업</dt><dd>피부 체온 프로브 제조·공급</dd></div><div><dt>제품</dt><dd>유선 4종 · 무선 1종</dd></div><div><dt>본사</dt><dd>경기도 수원</dd></div></dl>
-    </div>
   </div>
-</div>
+  <dl class="tm-lf-facts" aria-label="회사 개요">
+    <div><dt>설립</dt><dd>2020년</dd></div>
+    <div><dt>사업</dt><dd>피부 체온 프로브 제조·공급</dd></div>
+    <div><dt>제품</dt><dd>유선 4종 · 무선 1종</dd></div>
+    <div><dt>본사</dt><dd>경기도 수원</dd></div>
+  </dl>
 </section>
 
 <section class="alt" style="border-bottom:1px solid var(--line)"><div class="wrap">
