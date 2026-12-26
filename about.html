@@ -305,14 +305,23 @@ table.lineup{width:100%;border-collapse:collapse;min-width:680px;border-top:1px 
                 <stop offset="1" stop-color="#b7a8ff" stop-opacity="0"/>
               </linearGradient>
               <pattern id="hsHatch" width="4" height="6" patternUnits="userSpaceOnUse">
-                <rect width="1" height="6" fill="#9ce9e3" fill-opacity=".26"/>
+                <rect width="1" height="6" fill="#9ce9e3" fill-opacity=".2"/>
               </pattern>
               <filter id="hsGlow" x="-5%" y="-80%" width="110%" height="260%">
                 <feGaussianBlur stdDeviation="3.2"/>
               </filter>
+              <linearGradient id="hsFade" x1="0" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".16" stop-color="#fff" stop-opacity="1"/>
+              </linearGradient>
+              <mask id="hsMask" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="120">
+                <rect x="0" y="0" width="640" height="120" fill="url(#hsFade)"/>
+              </mask>
             </defs>
-            <path d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54 L630 120 L0 120 Z" fill="url(#hsArea)"/>
-            <path d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54 L630 120 L0 120 Z" fill="url(#hsHatch)"/>
+            <g mask="url(#hsMask)">
+              <path d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54 L630 120 L0 120 Z" fill="url(#hsArea)"/>
+              <path d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54 L630 120 L0 120 Z" fill="url(#hsHatch)"/>
+            </g>
             <path class="hs-line" d="M0 74 C80 80 150 88 240 98 C320 106 400 108 470 102 C540 96 600 76 630 58" stroke="url(#hsStroke2)" stroke-width="1.3" vector-effect="non-scaling-stroke"/>
             <path class="hs-line hs-line-run2" pathLength="1000" d="M0 74 C80 80 150 88 240 98 C320 106 400 108 470 102 C540 96 600 76 630 58" stroke="#b7a8ff" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".8"/>
             <path class="hs-line" d="M0 80 C70 74 120 56 190 40 C250 26 310 22 370 26 C440 30 500 44 560 50 C590 53 612 54 630 54" stroke="url(#hsStroke)" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
