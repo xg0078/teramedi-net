@@ -758,11 +758,7 @@ section.tm-lf{margin:0;padding:0;border:0;background:#f6f6fb;color:#14132b;text-
       <p class="lead">아래 내용을 남겨 주시면 담당자가 일정을 확인해 빠르게 연락드립니다.</p>
       <p class="demo-req-call">급한 문의는 <a href="tel:031-297-3001">031-297-3001</a>로 전화 주셔도 좋습니다.</p>
     </div>
-    <form class="demo-form" id="demo-request-form" action="https://formsubmit.co/xg0078@naver.com" method="POST">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_subject" value="[테라메디] 데모 요청 접수">
-      <input type="hidden" name="_cc" value="teramedico@daum.net">
+    <form class="demo-form" id="demo-request-form" action="https://script.google.com/macros/s/AKfycbxANaQ_R9rNEK7Gi8LC-ygSmzKvo-yToQrjX4v433wcU18ILxPHcTbQCnZpVyx11JT-/exec" method="POST">
       <input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="demo-fields">
         <div class="field">
@@ -883,14 +879,14 @@ if (pm && NAMES.indexOf(pm[1]) >= 0) {
       if ((k === "요청 일자" || k === "모니터 종류") && !v) return;
       data[k] = v;
     });
-    fetch("https://formsubmit.co/ajax/xg0078@naver.com", {
+    fetch("https://script.google.com/macros/s/AKfycbxANaQ_R9rNEK7Gi8LC-ygSmzKvo-yToQrjX4v433wcU18ILxPHcTbQCnZpVyx11JT-/exec", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(data)
     }).then(function(res){
       return res.json().catch(function(){ return null; }).then(function(j){ return { ok: res.ok, body: j }; });
     }).then(function(r){
-      if (r.ok && r.body && String(r.body.success) === "true") {
+      if (r.ok && r.body && (r.body.success === "true" || r.body.success === true)) {
         form.reset();
         setMsg("데모 요청이 정상 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.", false);
       } else {
