@@ -760,35 +760,35 @@ section.tm-lf{margin:0;padding:0;border:0;background:#f6f6fb;color:#14132b;text-
     </div>
     <form class="demo-form" id="demo-request-form" action="https://formsubmit.co/xg0078@naver.com" method="POST">
       <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_template" value="basic">
       <input type="hidden" name="_subject" value="[테라메디] 데모 요청 접수">
       <input type="hidden" name="_cc" value="teramedico@daum.net">
       <input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="demo-fields">
         <div class="field">
           <label for="demo-organization">병원명 또는 거래처명 <span class="mark req">필수</span></label>
-          <input id="demo-organization" name="organization" type="text" required placeholder="예) OO대학병원 수술실 / OO메디칼" autocomplete="organization">
+          <input id="demo-organization" name="병원명/거래처명" type="text" required placeholder="예) OO대학병원 수술실 / OO메디칼" autocomplete="organization">
         </div>
         <div class="field">
           <label for="demo-name">성함 <span class="mark req">필수</span></label>
-          <input id="demo-name" name="name" type="text" required placeholder="예) 홍길동" autocomplete="name">
+          <input id="demo-name" name="성함" type="text" required placeholder="예) 홍길동" autocomplete="name">
         </div>
         <div class="field">
           <label for="demo-phone">연락처 <span class="mark req">필수</span></label>
-          <input id="demo-phone" name="phone" type="tel" required placeholder="예) 010-1234-5678" autocomplete="tel" inputmode="tel">
+          <input id="demo-phone" name="연락처" type="tel" required placeholder="예) 010-1234-5678" autocomplete="tel" inputmode="tel">
         </div>
         <div class="field">
           <label for="demo-date">요청 일자 <span class="mark">선택</span></label>
-          <input id="demo-date" name="preferred_date" type="date">
+          <input id="demo-date" name="요청 일자" type="date">
         </div>
         <div class="field full">
           <label for="demo-monitor">모니터 종류 <span class="mark">선택</span></label>
-          <input id="demo-monitor" name="monitor_type" type="text" placeholder="예) Philips, GE, Dräger, Mindray 등">
+          <input id="demo-monitor" name="모니터 종류" type="text" placeholder="예) Philips, GE, Dräger, Mindray 등">
         </div>
       </div>
       <div class="demo-consent">
         <label class="consent-row" for="demo-consent">
-          <input id="demo-consent" name="privacy_consent" type="checkbox" value="동의" required>
+          <input id="demo-consent" name="개인정보 수집·이용 동의" type="checkbox" value="동의" required>
           <span class="consent-title">개인정보 수집·이용 동의 <span class="mark req">필수</span></span>
         </label>
         <p class="consent-detail">수집 항목: 병원명/거래처명 · 성함 · 연락처<br>이용 목적: 데모 일정 안내 및 상담 회신<br>보유 기간: 문의 처리 완료 후 파기</p>
@@ -880,7 +880,7 @@ if (pm && NAMES.indexOf(pm[1]) >= 0) {
     var data = {};
     new FormData(form).forEach(function(v, k){
       if (typeof v === "string") v = v.trim();
-      if ((k === "preferred_date" || k === "monitor_type") && !v) return;
+      if ((k === "요청 일자" || k === "모니터 종류") && !v) return;
       data[k] = v;
     });
     fetch("https://formsubmit.co/ajax/xg0078@naver.com", {
