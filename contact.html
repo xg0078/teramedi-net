@@ -370,6 +370,43 @@ section.tm-lf{margin:0;padding:0;border:0;background:#f6f6fb;color:#14132b;text-
  .tm-lf-facts dt{font-size:12px}
  .tm-lf-facts dd{font-size:clamp(12px,3.6vw,16px);margin-top:4px}
 }
+/* 데모 요청 폼 (#demo) */
+#demo{scroll-margin-top:72px}
+.demo-req{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px 64px;align-items:start}
+.demo-req-head .eyebrow{margin-bottom:14px}
+.demo-req-head h2{margin-bottom:14px}
+.demo-req-head .lead{font-size:16.5px;line-height:1.8}
+.demo-req-call{margin-top:22px;font-size:14.5px;color:var(--muted);line-height:1.8}
+.demo-req-call a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line)}
+.demo-req-call a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+.demo-form{display:grid;gap:22px}
+.demo-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+.field{display:grid;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.4}
+.field .mark{font-size:11.5px;font-weight:500;letter-spacing:.02em;padding:1px 6px;border:1px solid var(--line);border-radius:2px;color:var(--muted);background:#fff}
+.field .mark.req{color:var(--brand);border-color:rgba(74,53,168,.32);background:rgba(74,53,168,.06)}
+.field input{width:100%;min-height:48px;padding:12px 14px;font-family:inherit;font-size:15px;line-height:1.4;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:2px;transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:#9a97ab}
+.field input:hover{border-color:#b9b6c9}
+.field input:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px rgba(74,53,168,.14)}
+.demo-consent{border-top:1px solid var(--line);padding-top:18px}
+.consent-row{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.consent-row input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin-top:1px;border:1.5px solid #b9b6c9;border-radius:2px;background:#fff;cursor:pointer;position:relative;transition:border-color .15s,background .15s}
+.consent-row input[type=checkbox]:checked{background:var(--brand);border-color:var(--brand)}
+.consent-row input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.consent-row input[type=checkbox]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.consent-title{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.55}
+.consent-title .mark{font-size:11.5px;font-weight:500;padding:1px 6px;border:1px solid rgba(74,53,168,.32);border-radius:2px;color:var(--brand);background:rgba(74,53,168,.06);margin-left:4px}
+.consent-detail{margin:4px 0 0 30px;font-size:13px;color:var(--muted);line-height:1.75}
+.demo-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.demo-actions .btn{font-family:inherit;font-size:15px;cursor:pointer;min-height:50px;padding:14px 34px}
+.demo-actions .btn[disabled]{opacity:.55;cursor:default;pointer-events:none}
+.demo-msg{padding:14px 16px;font-size:14.5px;line-height:1.7;color:var(--ink);background:rgba(74,53,168,.07);border-left:3px solid var(--brand);border-radius:2px}
+.demo-msg.err{color:#7c261c;background:#fdf1ef;border-left-color:#c0392b}
+.demo-msg[hidden]{display:none}
+@media (max-width:900px){.demo-req{grid-template-columns:1fr;gap:32px}}
+@media (max-width:640px){.demo-fields{grid-template-columns:1fr}.demo-actions .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -707,12 +744,62 @@ section.tm-lf{margin:0;padding:0;border:0;background:#f6f6fb;color:#14132b;text-
 </div></section>
 <section><div class="wrap">
   <div class="grid g3">
-    <div class="card" id="demo"><span class="num">제품 문의 · 데모 요청</span><h3>병원·의료기관</h3><p>전화 <a href="tel:031-297-3001">031-297-3001</a><br><a href="mailto:teramedico@daum.net">teramedico@daum.net</a></p></div>
+    <div class="card"><span class="num">제품 문의 · 데모 요청</span><h3>병원·의료기관</h3><p>전화 <a href="tel:031-297-3001">031-297-3001</a><br><a href="mailto:teramedico@daum.net">teramedico@daum.net</a></p></div>
     <div class="card"><span class="num">대리점 문의</span><h3>유통·대리점</h3><p>전화 <a href="tel:031-297-3001">031-297-3001</a><br><a href="mailto:teramedico@daum.net">teramedico@daum.net</a></p></div>
     <div class="card"><span class="num">채용 문의</span><h3>입사 지원</h3><p><a href="mailto:xg0078@naver.com">xg0078@naver.com</a></p></div>
   </div>
 </div></section>
-<section class="alt"><div class="wrap">
+
+<section class="alt" id="demo"><div class="wrap">
+  <div class="demo-req">
+    <div class="demo-req-head">
+      <span class="eyebrow">데모 요청</span>
+      <h2>데모 요청하기</h2>
+      <p class="lead">아래 내용을 남겨 주시면 담당자가 일정을 확인해 빠르게 연락드립니다.</p>
+      <p class="demo-req-call">급한 문의는 <a href="tel:031-297-3001">031-297-3001</a>로 전화 주셔도 좋습니다.</p>
+    </div>
+    <form class="demo-form" id="demo-request-form" action="https://formsubmit.co/xg0078@naver.com" method="POST">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_subject" value="[테라메디] 데모 요청 접수">
+      <input type="text" name="_honey" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="demo-fields">
+        <div class="field">
+          <label for="demo-organization">병원명 또는 거래처명 <span class="mark req">필수</span></label>
+          <input id="demo-organization" name="organization" type="text" required placeholder="예) OO대학병원 수술실 / OO메디칼" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="demo-name">성함 <span class="mark req">필수</span></label>
+          <input id="demo-name" name="name" type="text" required placeholder="예) 홍길동" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="demo-phone">연락처 <span class="mark req">필수</span></label>
+          <input id="demo-phone" name="phone" type="tel" required placeholder="예) 010-1234-5678" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="demo-date">요청일자 <span class="mark">선택</span></label>
+          <input id="demo-date" name="preferred_date" type="date">
+        </div>
+        <div class="field full">
+          <label for="demo-monitor">모니터 종류 <span class="mark">선택</span></label>
+          <input id="demo-monitor" name="monitor_type" type="text" placeholder="예) Philips, GE, Dräger, Mindray 등">
+        </div>
+      </div>
+      <div class="demo-consent">
+        <label class="consent-row" for="demo-consent">
+          <input id="demo-consent" name="privacy_consent" type="checkbox" value="동의" required>
+          <span class="consent-title">개인정보 수집·이용 동의 <span class="mark req">필수</span></span>
+        </label>
+        <p class="consent-detail">수집 항목: 병원명/거래처명 · 성함 · 연락처<br>이용 목적: 데모 일정 안내 및 상담 회신<br>보유 기간: 문의 처리 완료 후 파기</p>
+      </div>
+      <div class="demo-actions">
+        <button type="submit" class="btn btn-primary" id="demo-submit-btn">데모 요청하기</button>
+      </div>
+      <p class="demo-msg" id="demo-msg" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</div></section>
+<section><div class="wrap">
   <div class="sec-head"><span class="eyebrow">오시는 길</span><h2>오시는 길</h2></div>
   <dl class="info">
     <dt>주소</dt><dd>경기도 수원시 권선구 금곡로 213, 3층 308호(금곡동, 딜라이트1)</dd>
@@ -723,10 +810,10 @@ section.tm-lf{margin:0;padding:0;border:0;background:#f6f6fb;color:#14132b;text-
   </dl>
   <div class="map-links"><a class="btn btn-primary" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%A1%9C%20213%20%EB%94%9C%EB%9D%BC%EC%9D%B4%ED%8A%B8%201%EC%B0%A8%20308%ED%98%B8">네이버 지도에서 보기</a><a class="btn btn-ghost" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EA%B8%88%EA%B3%A1%EB%A1%9C%20213%20%EB%94%9C%EB%9D%BC%EC%9D%B4%ED%8A%B8%201%EC%B0%A8%20308%ED%98%B8">카카오맵에서 보기</a></div>
 </div></section>
-<section id="privacy"><div class="wrap">
+<section class="alt" id="privacy"><div class="wrap">
   <div class="sec-head" style="margin-bottom:24px"><span class="eyebrow">개인정보 처리 안내</span><h2>개인정보 처리 안내</h2></div>
   <div class="policy">
-    <p>이 사이트는 회원가입이나 문의 양식을 운영하지 않으며, 방문자의 개인정보를 수집하지 않습니다.</p>
+    <p>이 사이트는 회원가입을 운영하지 않습니다. 데모 요청 양식을 통해 병원명/거래처명, 성함, 연락처를 수집하며, 수집한 정보는 데모 일정 안내 및 상담 회신 목적으로만 사용하고 문의 처리 완료 후 파기합니다.</p>
     <p>전화나 이메일로 보내 주신 문의 내용과 입사 지원 서류는 문의 응대와 채용 절차에만 사용합니다.</p>
     <p>개인정보 관련 문의: teramedico@daum.net · 031-297-3001</p>
   </div>
@@ -771,6 +858,51 @@ if (pm && NAMES.indexOf(pm[1]) >= 0) {
 } else if (h) {
   show(h);
 }
+(function(){
+  var form = document.getElementById("demo-request-form");
+  if (!form) return;
+  var btn = document.getElementById("demo-submit-btn");
+  var msg = document.getElementById("demo-msg");
+  var btnLabel = btn.textContent;
+  var ERR = "요청을 전송하지 못했습니다. 잠시 후 다시 시도해 주시거나 전화 031-297-3001로 문의해 주세요.";
+  function setMsg(text, isErr){
+    msg.textContent = text;
+    msg.className = "demo-msg" + (isErr ? " err" : "");
+    msg.hidden = false;
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = "전송 중...";
+    msg.hidden = true;
+    var data = {};
+    new FormData(form).forEach(function(v, k){
+      if (typeof v === "string") v = v.trim();
+      if ((k === "preferred_date" || k === "monitor_type") && !v) return;
+      data[k] = v;
+    });
+    fetch("https://formsubmit.co/ajax/xg0078@naver.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(j){ return { ok: res.ok, body: j }; });
+    }).then(function(r){
+      if (r.ok && r.body && String(r.body.success) === "true") {
+        form.reset();
+        setMsg("데모 요청이 정상 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.", false);
+      } else {
+        setMsg(ERR, true);
+      }
+    }).catch(function(){
+      setMsg(ERR, true);
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = btnLabel;
+    });
+  });
+})();
 </script>
 </body>
 </html>
