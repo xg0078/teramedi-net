@@ -262,6 +262,70 @@ table.lineup{width:100%;border-collapse:collapse;min-width:680px;border-top:1px 
 @media (max-width:900px){.hero-signal{margin-bottom:22px}.hs-scope{margin-left:0;height:108px}}
 @media (max-width:520px){.hs-scope{height:84px}.hs-track{column-gap:14px}.hs-num{font-size:34px}.hs-meta{font-size:9.5px;letter-spacing:.1em}.hs-tag{font-size:10.5px;letter-spacing:.16em}}
 @media (prefers-reduced-motion:reduce){.hs-line-run,.hs-line-run2,.hs-dot{animation:none}.hs-dot::after{animation:none;transform:scale(1.15);opacity:.4}}
+
+/* 5차 수정: 서브페이지 4곳 라이브 시그널 (HISTORY / LINEFREE / FLOW / PING) */
+.page-hero{position:relative;padding:88px 0 64px;background:var(--ink);color:#d5d2e6;border-bottom:0;overflow:hidden;isolation:isolate}
+.page-hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(183,168,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(183,168,255,.05) 1px,transparent 1px);
+  background-size:56px 56px;background-position:center top}
+.page-hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:center;gap:40px 48px}
+.page-hero .eyebrow{color:var(--brand-light)}
+.page-hero h1{color:#fff}
+.page-hero .lead{color:#bdb9d3}
+.ph-copy{min-width:0}
+.ph-signal{min-width:0;width:100%;max-width:500px;pointer-events:none}
+.ps-tag{display:block;font-family:var(--font-mono);font-size:11.5px;font-weight:500;letter-spacing:.22em;color:#6fe0d6;margin-bottom:10px;white-space:nowrap}
+.ps-svg{width:100%;height:auto;display:block;overflow:visible}
+.ps-svg text{font-family:var(--font-mono);font-weight:500}
+.ps-mono-label text{fill:#bdb9d3;font-size:12.5px;letter-spacing:.04em}
+.pp-active{fill:#6fe0d6;font-size:11.5px;letter-spacing:.22em;opacity:.8}
+.pg-ready{fill:#6fe0d6;font-size:11.5px;letter-spacing:.16em;opacity:.82}
+.pf-label text{font-family:var(--font-body);font-size:12.5px;font-weight:500;letter-spacing:.02em;fill:#dcdaf0}
+/* about: 2026 끝 노드 호흡 + 핑 */
+.pa-core{transform-box:fill-box;transform-origin:center;animation:hs-breathe 2.8s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(102,232,222,.95)) drop-shadow(0 0 13px rgba(56,214,202,.55))}
+.pa-ping{transform-box:fill-box;transform-origin:center;animation:hs-ping 2.8s ease-out infinite}
+/* products: 반송 파형 흐름 + 동심원 아크 확산·페이드 + 중심 발광 점 */
+.pp-wave-run{stroke-dasharray:130 870;animation:hs-flow 6.5s linear infinite}
+.pp-wave-run2{stroke-dasharray:80 920;animation:hs-flow 9s linear infinite;animation-delay:-3.2s}
+.pp-ring{transform-box:fill-box;transform-origin:center}
+.pp-r1{animation:pp-wave 4.2s linear infinite}
+.pp-r2{animation:pp-wave 4.2s linear infinite;animation-delay:-1.4s}
+.pp-r3{animation:pp-wave 4.2s linear infinite;animation-delay:-2.8s}
+@keyframes pp-wave{0%{transform:scale(.55);opacity:0}12%{opacity:1}68%{opacity:.55}100%{transform:scale(1.06);opacity:0}}
+.pp-dot{transform-box:fill-box;transform-origin:center;animation:hs-breathe 2.8s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(102,232,222,.95)) drop-shadow(0 0 13px rgba(56,214,202,.55))}
+.pp-dot-ping{transform-box:fill-box;transform-origin:center;animation:hs-ping 2.8s ease-out infinite}
+/* careers: 곡선을 따라 천천히 왕복하는 발광 신호 점 */
+.pf-pulse{transform-box:fill-box;transform-origin:center;offset-path:path("M70 152 Q260 24 450 152");offset-anchor:center;offset-rotate:0deg;offset-distance:25%;animation:pf-travel 8s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(102,232,222,.95)) drop-shadow(0 0 11px rgba(56,214,202,.55))}
+@keyframes pf-travel{0%{offset-distance:0%}50%{offset-distance:100%}100%{offset-distance:0%}}
+.pf-core{transform-box:fill-box;transform-origin:center;animation:hs-breathe 2.8s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(102,232,222,.95)) drop-shadow(0 0 11px rgba(56,214,202,.5))}
+/* contact: 수원 본사 응답 핑 (동심원 3겹이 안쪽부터 순차 확산·페이드) */
+.pg-ring{transform-box:fill-box;transform-origin:center;vector-effect:non-scaling-stroke}
+.pg-g1{transform:scale(.333);animation:pg-ping-a 3.6s linear infinite}
+.pg-g2{transform:scale(.667);animation:pg-ping-b 3.6s linear infinite;animation-delay:-.35s}
+.pg-g3{transform:scale(1);animation:pg-ping-c 3.6s linear infinite;animation-delay:-.7s}
+@keyframes pg-ping-a{0%{transform:scale(.22);opacity:0}15%{opacity:1}70%{opacity:.8}100%{transform:scale(.46);opacity:0}}
+@keyframes pg-ping-b{0%{transform:scale(.5);opacity:0}15%{opacity:1}70%{opacity:.8}100%{transform:scale(.8);opacity:0}}
+@keyframes pg-ping-c{0%{transform:scale(.8);opacity:0}15%{opacity:1}70%{opacity:.8}100%{transform:scale(1.08);opacity:0}}
+.pg-core{transform-box:fill-box;transform-origin:center;animation:hs-breathe 2.8s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(102,232,222,.95)) drop-shadow(0 0 13px rgba(56,214,202,.55))}
+.pg-core-ping{transform-box:fill-box;transform-origin:center;animation:hs-ping 2.8s ease-out infinite}
+@media (max-width:900px){
+  .page-hero{padding:64px 0 48px}
+  .page-hero .wrap{grid-template-columns:1fr;gap:30px}
+  .ph-signal{max-width:500px}
+}
+@media (max-width:520px){
+  .page-hero{padding:52px 0 40px}
+  .ps-tag{font-size:10.5px;letter-spacing:.15em}
+  .page-hero .lead{font-size:16px}
+  .pp-active,.pg-ready{font-size:13px}
+  .ps-mono-label text{font-size:14px}
+  .pf-label text{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pa-core,.pa-ping,.pp-wave-run,.pp-wave-run2,.pp-ring,.pp-dot,.pp-dot-ping,.pf-pulse,.pf-core,.pg-ring,.pg-core,.pg-core-ping{animation:none}
+  .pa-ping,.pp-dot-ping,.pg-core-ping{opacity:.38}
+  .pp-wave-run,.pp-wave-run2{opacity:.3}
+}
 .page[hidden]{display:none}
 </style>
 </head>
@@ -373,7 +437,50 @@ table.lineup{width:100%;border-collapse:collapse;min-width:680px;border-top:1px 
 
 </div><div class="page" id="p-about" hidden>
 
-<section class="page-hero"><div class="wrap"><span class="eyebrow">회사소개</span><h1>회사소개</h1><p class="lead">환자 체온 감시 분야에 집중하는 의료기기 제조·유통 기업, 테라메디입니다.</p></div></section>
+<section class="page-hero"><div class="wrap">
+  <div class="ph-copy"><span class="eyebrow">회사소개</span><h1>회사소개</h1><p class="lead">환자 체온 감시 분야에 집중하는 의료기기 제조·유통 기업, 테라메디입니다.</p></div>
+  <div class="ph-signal" aria-hidden="true">
+    <span class="ps-tag">HISTORY · GROWTH TIMELINE</span>
+    <svg class="ps-svg" viewBox="0 0 520 244" role="presentation" focusable="false">
+      <defs>
+        <linearGradient id="paLine" x1="25" y1="0" x2="445" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#38d6ca"/>
+          <stop offset=".5" stop-color="#77bfe4"/>
+          <stop offset="1" stop-color="#b7a8ff"/>
+        </linearGradient>
+        <radialGradient id="paGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#7ff0e6" stop-opacity=".6"/>
+          <stop offset=".5" stop-color="#38d6ca" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#38d6ca" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="paBlur" x="-8%" y="-40%" width="116%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <line x1="0" y1="208" x2="495" y2="208" stroke="#b7a8ff" stroke-opacity=".22"/>
+      <line x1="25" y1="192" x2="25" y2="208" stroke="#38d6ca" stroke-opacity=".24"/>
+      <line x1="155" y1="164" x2="155" y2="208" stroke="#77bfe4" stroke-opacity=".22"/>
+      <line x1="290" y1="130" x2="290" y2="208" stroke="#b7a8ff" stroke-opacity=".24"/>
+      <line x1="445" y1="82" x2="445" y2="208" stroke="#38d6ca" stroke-opacity=".34"/>
+      <path d="M25 184 L155 156 L290 122 L445 74" fill="none" stroke="url(#paLine)" stroke-width="6" stroke-linecap="round" opacity=".38" filter="url(#paBlur)"/>
+      <path d="M25 184 L155 156 L290 122 L445 74" fill="none" stroke="url(#paLine)" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#14122b" stroke="#b7a8ff" stroke-width="2.6">
+        <circle cx="25" cy="184" r="6"/>
+        <circle cx="155" cy="156" r="6"/>
+        <circle cx="290" cy="122" r="6"/>
+      </g>
+      <g transform="translate(445 74)">
+        <circle r="30" fill="url(#paGlow)"/>
+        <circle class="pa-ping" r="7" fill="none" stroke="#78e6dc" stroke-opacity=".6" stroke-width="1.2"/>
+        <circle class="pa-core" r="7" fill="#eafffc"/>
+      </g>
+      <g class="ps-mono-label" text-anchor="middle">
+        <text x="25" y="230" opacity=".62">2020</text>
+        <text x="155" y="230" opacity=".62">2022</text>
+        <text x="290" y="230" opacity=".62">2024</text>
+        <text x="445" y="230" opacity=".92" style="fill:#e2dff2">2026</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
 
 <section><div class="wrap grid g2" style="gap:56px;align-items:start">
   <div><span class="eyebrow">대표 인사말</span><h2>현장의 불편에서 출발했습니다</h2></div>
@@ -420,7 +527,51 @@ table.lineup{width:100%;border-collapse:collapse;min-width:680px;border-top:1px 
 
 </div><div class="page" id="p-products" hidden>
 
-<section class="page-hero"><div class="wrap"><span class="eyebrow">제품</span><h1>제품</h1><p class="lead">유선에서 무선까지, 피부 체온 프로브 한 분야의 라인업을 갖추고 있습니다.</p></div></section>
+<section class="page-hero"><div class="wrap">
+  <div class="ph-copy"><span class="eyebrow">제품</span><h1>제품</h1><p class="lead">유선에서 무선까지, 피부 체온 프로브 한 분야의 라인업을 갖추고 있습니다.</p></div>
+  <div class="ph-signal" aria-hidden="true">
+    <span class="ps-tag">WIRELESS · LINEFREE SIGNAL</span>
+    <svg class="ps-svg" viewBox="0 0 500 272" role="presentation" focusable="false">
+      <defs>
+        <linearGradient id="ppFlow" x1="0" y1="0" x2="490" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#38d6ca" stop-opacity="0"/>
+          <stop offset=".18" stop-color="#38d6ca" stop-opacity=".9"/>
+          <stop offset=".6" stop-color="#6fd8e0"/>
+          <stop offset="1" stop-color="#b7a8ff"/>
+        </linearGradient>
+        <radialGradient id="ppGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#7ff0e6" stop-opacity=".6"/>
+          <stop offset=".5" stop-color="#38d6ca" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#38d6ca" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="ppBlur" x="-2%" y="-40%" width="104%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      </defs>
+      <path d="M0 130.8 L5 132.0 L10 133.2 L15 134.5 L20 135.7 L25 136.9 L30 138.0 L35 139.0 L40 140.0 L45 140.9 L50 141.7 L55 142.4 L60 142.9 L65 143.4 L70 143.7 L75 143.9 L80 144.0 L85 143.9 L90 143.8 L95 143.4 L100 143.0 L105 142.5 L110 141.8 L115 141.0 L120 140.1 L125 139.2 L130 138.1 L135 137.0 L140 135.9 L145 134.7 L150 133.4 L155 132.2 L160 131.0 L165 129.7 L170 128.5 L175 127.3 L180 126.2 L185 125.1 L190 124.2 L195 123.3 L200 122.4 L205 121.7 L210 121.2 L215 120.7 L220 120.3 L225 120.1 L230 120.0 L235 120.0 L240 120.2 L245 120.5 L250 120.9 L255 121.4 L260 122.1 L265 122.9 L270 123.7 L275 124.7 L280 125.7 L285 126.8 L290 127.9 L295 129.1 L300 130.4 L305 131.6 L310 132.9 L315 134.1 L320 135.3 L325 136.5 L330 137.6 L335 138.7 L340 139.7 L345 140.6 L350 141.4 L355 142.2 L360 142.8 L365 143.3 L370 143.6 L375 143.9 L380 144.0 L385 144.0 L390 143.8 L395 143.6 L400 143.2 L405 142.6 L410 142.0 L415 141.3 L420 140.4 L425 139.5 L430 138.5 L435 137.4 L440 136.3 L445 135.1 L450 133.8 L455 132.6 L460 131.3 L465 130.1 L470 128.9 L475 127.7 L480 126.6 L485 125.5 L490 124.5" fill="none" stroke="#b7a8ff" stroke-opacity=".3" stroke-width="1.4"/>
+      <path class="pp-wave-run" pathLength="1000" d="M0 130.8 L5 132.0 L10 133.2 L15 134.5 L20 135.7 L25 136.9 L30 138.0 L35 139.0 L40 140.0 L45 140.9 L50 141.7 L55 142.4 L60 142.9 L65 143.4 L70 143.7 L75 143.9 L80 144.0 L85 143.9 L90 143.8 L95 143.4 L100 143.0 L105 142.5 L110 141.8 L115 141.0 L120 140.1 L125 139.2 L130 138.1 L135 137.0 L140 135.9 L145 134.7 L150 133.4 L155 132.2 L160 131.0 L165 129.7 L170 128.5 L175 127.3 L180 126.2 L185 125.1 L190 124.2 L195 123.3 L200 122.4 L205 121.7 L210 121.2 L215 120.7 L220 120.3 L225 120.1 L230 120.0 L235 120.0 L240 120.2 L245 120.5 L250 120.9 L255 121.4 L260 122.1 L265 122.9 L270 123.7 L275 124.7 L280 125.7 L285 126.8 L290 127.9 L295 129.1 L300 130.4 L305 131.6 L310 132.9 L315 134.1 L320 135.3 L325 136.5 L330 137.6 L335 138.7 L340 139.7 L345 140.6 L350 141.4 L355 142.2 L360 142.8 L365 143.3 L370 143.6 L375 143.9 L380 144.0 L385 144.0 L390 143.8 L395 143.6 L400 143.2 L405 142.6 L410 142.0 L415 141.3 L420 140.4 L425 139.5 L430 138.5 L435 137.4 L440 136.3 L445 135.1 L450 133.8 L455 132.6 L460 131.3 L465 130.1 L470 128.9 L475 127.7 L480 126.6 L485 125.5 L490 124.5" fill="none" stroke="url(#ppFlow)" stroke-width="2.4" stroke-linecap="round" filter="url(#ppBlur)"/>
+      <path class="pp-wave-run2" pathLength="1000" d="M0 130.8 L5 132.0 L10 133.2 L15 134.5 L20 135.7 L25 136.9 L30 138.0 L35 139.0 L40 140.0 L45 140.9 L50 141.7 L55 142.4 L60 142.9 L65 143.4 L70 143.7 L75 143.9 L80 144.0 L85 143.9 L90 143.8 L95 143.4 L100 143.0 L105 142.5 L110 141.8 L115 141.0 L120 140.1 L125 139.2 L130 138.1 L135 137.0 L140 135.9 L145 134.7 L150 133.4 L155 132.2 L160 131.0 L165 129.7 L170 128.5 L175 127.3 L180 126.2 L185 125.1 L190 124.2 L195 123.3 L200 122.4 L205 121.7 L210 121.2 L215 120.7 L220 120.3 L225 120.1 L230 120.0 L235 120.0 L240 120.2 L245 120.5 L250 120.9 L255 121.4 L260 122.1 L265 122.9 L270 123.7 L275 124.7 L280 125.7 L285 126.8 L290 127.9 L295 129.1 L300 130.4 L305 131.6 L310 132.9 L315 134.1 L320 135.3 L325 136.5 L330 137.6 L335 138.7 L340 139.7 L345 140.6 L350 141.4 L355 142.2 L360 142.8 L365 143.3 L370 143.6 L375 143.9 L380 144.0 L385 144.0 L390 143.8 L395 143.6 L400 143.2 L405 142.6 L410 142.0 L415 141.3 L420 140.4 L425 139.5 L430 138.5 L435 137.4 L440 136.3 L445 135.1 L450 133.8 L455 132.6 L460 131.3 L465 130.1 L470 128.9 L475 127.7 L480 126.6 L485 125.5 L490 124.5" fill="none" stroke="#d6fbff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+      <g transform="translate(285 132)" fill="none" stroke-linecap="round">
+        <g class="pp-ring pp-r1">
+          <path d="M -32.9 -19 A 38 38 0 0 1 32.9 -19" stroke="#38d6ca" stroke-width="3.2" stroke-opacity=".9"/>
+          <path d="M 32.9 19 A 38 38 0 0 1 -32.9 19" stroke="#38d6ca" stroke-width="1.6" stroke-opacity=".45"/>
+        </g>
+        <g class="pp-ring pp-r2">
+          <path d="M -62.4 -36 A 72 72 0 0 1 62.4 -36" stroke="#68c6e1" stroke-width="2.6" stroke-opacity=".68"/>
+          <path d="M 62.4 36 A 72 72 0 0 1 -62.4 36" stroke="#68c6e1" stroke-width="1.6" stroke-opacity=".34"/>
+        </g>
+        <g class="pp-ring pp-r3">
+          <path d="M -91.8 -53 A 106 106 0 0 1 91.8 -53" stroke="#b7a8ff" stroke-width="2.6" stroke-opacity=".44"/>
+          <path d="M 91.8 53 A 106 106 0 0 1 -91.8 53" stroke="#b7a8ff" stroke-width="1.6" stroke-opacity=".22"/>
+        </g>
+      </g>
+      <g transform="translate(285 132)">
+        <circle r="26" fill="url(#ppGlow)"/>
+        <circle class="pp-dot-ping" r="7" fill="none" stroke="#78e6dc" stroke-opacity=".6" stroke-width="1.2"/>
+        <circle class="pp-dot" r="7" fill="#eafffc"/>
+      </g>
+      <text class="pp-active" x="285" y="258" text-anchor="middle">ACTIVE</text>
+    </svg>
+  </div>
+</div></section>
 <section><div class="wrap">
 <div class="sec-head" style="margin-bottom:28px"><span class="eyebrow">한눈에 보기</span><h2>제품 구성</h2></div>
 <div class="table-wrap"><table class="lineup">
@@ -457,7 +608,51 @@ table.lineup{width:100%;border-collapse:collapse;min-width:680px;border-top:1px 
 
 </div><div class="page" id="p-careers" hidden>
 
-<section class="page-hero"><div class="wrap"><span class="eyebrow">채용</span><h1>채용</h1><p class="lead">'거침없이 빠르게, 결과는 정확하게' 일하는 팀입니다. 병원 현장의 문제를 함께 풀어갈 동료를 기다립니다.</p></div></section>
+<section class="page-hero"><div class="wrap">
+  <div class="ph-copy"><span class="eyebrow">채용</span><h1>채용</h1><p class="lead">'거침없이 빠르게, 결과는 정확하게' 일하는 팀입니다. 병원 현장의 문제를 함께 풀어갈 동료를 기다립니다.</p></div>
+  <div class="ph-signal" aria-hidden="true">
+    <span class="ps-tag">TEAM · SYNCHRONIZED FLOW</span>
+    <svg class="ps-svg" viewBox="0 0 520 244" role="presentation" focusable="false">
+      <defs>
+        <radialGradient id="pfGlowT" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#7ff0e6" stop-opacity=".6"/>
+          <stop offset=".5" stop-color="#38d6ca" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#38d6ca" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="pfGlowV" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#cfc4ff" stop-opacity=".55"/>
+          <stop offset=".5" stop-color="#b7a8ff" stop-opacity=".2"/>
+          <stop offset="1" stop-color="#b7a8ff" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="pfBlur" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
+      </defs>
+      <line x1="70" y1="152" x2="450" y2="152" stroke="#b7a8ff" stroke-opacity=".26"/>
+      <path d="M70 152 Q260 24 450 152" fill="none" stroke="#38d6ca" stroke-width="5" stroke-opacity=".5" stroke-linecap="round" filter="url(#pfBlur)"/>
+      <path d="M70 152 Q260 24 450 152" fill="none" stroke="#38d6ca" stroke-width="2.6" stroke-opacity=".75" stroke-linecap="round"/>
+      <g transform="translate(70 152)">
+        <circle r="19" fill="url(#pfGlowV)"/>
+        <circle r="16" fill="#14122b" stroke="#b7a8ff" stroke-opacity=".78" stroke-width="2"/>
+        <circle r="5" fill="#f0ecff"/>
+      </g>
+      <g transform="translate(260 88)">
+        <circle r="20" fill="url(#pfGlowT)"/>
+        <circle r="16" fill="#14122b" stroke="#b7a8ff" stroke-opacity=".9" stroke-width="2"/>
+        <circle class="pf-core" r="5" fill="#eafffc"/>
+      </g>
+      <g transform="translate(450 152)">
+        <circle r="19" fill="url(#pfGlowV)"/>
+        <circle r="16" fill="#14122b" stroke="#b7a8ff" stroke-opacity=".78" stroke-width="2"/>
+        <circle r="5" fill="#f0ecff"/>
+      </g>
+      <circle class="pf-pulse" r="4.5" fill="#eafffc"/>
+      <g class="pf-label" text-anchor="middle">
+        <text x="70" y="193">현장</text>
+        <text x="260" y="129">실행</text>
+        <text x="450" y="193">사실</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
 <section><div class="wrap">
   <div class="sec-head"><span class="eyebrow">일하는 방식</span><h2>일하는 방식</h2></div>
   <div class="grid g3">
@@ -483,7 +678,36 @@ table.lineup{width:100%;border-collapse:collapse;min-width:680px;border-top:1px 
 
 </div><div class="page" id="p-contact" hidden>
 
-<section class="page-hero"><div class="wrap"><span class="eyebrow">문의</span><h1>문의</h1><p class="lead">제품, 대리점, 채용 관련 문의를 받습니다.</p></div></section>
+<section class="page-hero"><div class="wrap">
+  <div class="ph-copy"><span class="eyebrow">문의</span><h1>문의</h1><p class="lead">제품, 대리점, 채용 관련 문의를 받습니다.</p></div>
+  <div class="ph-signal" aria-hidden="true">
+    <span class="ps-tag">LOCATION · SUWON HQ PING</span>
+    <svg class="ps-svg" viewBox="0 0 500 260" role="presentation" focusable="false">
+      <defs>
+        <radialGradient id="pgGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#7ff0e6" stop-opacity=".6"/>
+          <stop offset=".5" stop-color="#38d6ca" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#38d6ca" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g stroke="#b7a8ff" stroke-opacity=".19">
+        <line x1="145" y1="130" x2="455" y2="130"/>
+        <line x1="300" y1="35" x2="300" y2="225"/>
+      </g>
+      <g transform="translate(300 130)" fill="none" stroke-width="1.8">
+        <circle class="pg-ring pg-g1" r="108" stroke="#38d6ca" stroke-opacity=".88"/>
+        <circle class="pg-ring pg-g2" r="108" stroke="#68c6e1" stroke-opacity=".6"/>
+        <circle class="pg-ring pg-g3" r="108" stroke="#b7a8ff" stroke-opacity=".36"/>
+      </g>
+      <g transform="translate(300 130)">
+        <circle r="30" fill="url(#pgGlow)"/>
+        <circle class="pg-core-ping" r="7" fill="none" stroke="#78e6dc" stroke-opacity=".6" stroke-width="1.2"/>
+        <circle class="pg-core" r="7" fill="#eafffc"/>
+      </g>
+      <text class="pg-ready" x="422" y="134">READY</text>
+    </svg>
+  </div>
+</div></section>
 <section><div class="wrap">
   <div class="grid g3">
     <div class="card" id="demo"><span class="num">제품 문의 · 데모 요청</span><h3>병원·의료기관</h3><p>전화 <a href="tel:031-297-3001">031-297-3001</a><br><a href="mailto:teramedico@daum.net">teramedico@daum.net</a></p></div>
