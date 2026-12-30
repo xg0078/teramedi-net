@@ -608,6 +608,15 @@ document.querySelectorAll("img[data-img]").forEach(function(i){ i.src = IMG[i.ge
   form.addEventListener("submit", function(e){
     e.preventDefault();
     if (btn.disabled) return;
+    var phoneEl = document.getElementById("demo-phone");
+    var pdigits = (phoneEl.value || "").replace(/[^0-9]/g, "");
+    var phoneOk = /^01/.test(pdigits) ? /^01[0-9]{9}$/.test(pdigits) : /^0[0-9]{8,10}$/.test(pdigits);
+    if (!phoneOk) {
+      setMsg("연락처는 010-1234-5678처럼 가운데 4자리를 넣어 정확히 입력해 주세요.", true);
+      phoneEl.focus();
+      return;
+    }
+    if (/^01/.test(pdigits)) phoneEl.value = pdigits.slice(0,3) + "-" + pdigits.slice(3,7) + "-" + pdigits.slice(7);
     btn.disabled = true;
     btn.textContent = "전송 중...";
     msg.hidden = true;
