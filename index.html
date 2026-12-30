@@ -470,15 +470,16 @@ section.tm-lf{margin:0;padding:0;border:0;background:#f6f6fb;color:#14132b;text-
 @media (max-width:640px){.demo-fields{grid-template-columns:1fr}.demo-actions .btn{width:100%}}
 /* 6차 수정: 절제된 동작 — 히어로 무선 신호 파동 · 스크롤 페이드인 · 카드·버튼 호버 */
 /* 6-1) 메인 히어로: LINEFREE 센서에서 나오는 무선 신호 파동 (사진 속 센서 위치 기준) */
-.tm-signal{position:absolute;left:70.6%;top:25.1%;width:180px;height:180px;margin:-90px 0 0 -90px;pointer-events:none;overflow:visible}
+.tm-signal{position:absolute;left:70.94%;top:27.45%;width:180px;height:180px;margin:-90px 0 0 -90px;pointer-events:none;overflow:visible}
 .tm-signal svg{width:100%;height:100%;display:block;overflow:visible}
-.tm-sig-arc{fill:none;stroke:#a8fbf2;stroke-width:2;stroke-linecap:round;transform-box:view-box;transform-origin:50% 50%;opacity:.45;filter:drop-shadow(0 0 4px rgba(56,214,202,.65));animation:tm-sig-wave 4s ease-out infinite}
+.tm-sig-arc{fill:none;stroke:#b8a4ff;stroke-width:2;stroke-linecap:round;transform-box:view-box;transform-origin:0 0;opacity:.45;filter:drop-shadow(0 0 4px rgba(139,92,246,.85));animation:tm-sig-wave 4s ease-out infinite}
 .tm-sig-arc.a2{animation-delay:-1.33s}
 .tm-sig-arc.a3{animation-delay:-2.66s}
-.tm-sig-dot{fill:#d9fffb;opacity:.9;animation:tm-sig-dot 3.6s ease-in-out infinite}
+.tm-sig-dot{fill:#e0d6ff;opacity:.9;animation:tm-sig-dot 3.6s ease-in-out infinite}
 @keyframes tm-sig-wave{0%{transform:scale(.6);opacity:0}18%{opacity:.85}62%{opacity:.42}100%{transform:scale(1.08);opacity:0}}
 @keyframes tm-sig-dot{0%,100%{opacity:.35}50%{opacity:.95}}
-@media (max-width:760px){.tm-signal{left:60.2%;top:25.5%;width:92px;height:92px;margin:-46px 0 0 -46px}}
+@media (max-width:760px){.tm-signal{left:60.6%;top:26.25%;width:92px;height:92px;margin:-46px 0 0 -46px}}
+@media (min-width:504px) and (max-width:760px){.tm-signal{top:calc(86.1px + 4.286vw)}}
 
 /* 6-2) 스크롤 페이드인: JS·IntersectionObserver가 있을 때만 (html.js) */
 html.js .reveal{opacity:0}
